@@ -2,15 +2,9 @@ name: Alertes Imoova Europa
 
 on:
   schedule:
-    - cron: "15 */3 * * *"   # cada 3 hores: recull ofertes noves (no avisa)
     - cron: "50 19 * * *"    # resum de les 22 h a l'estiu (hora UTC)
     - cron: "50 20 * * *"    # resum de les 22 h a l'hivern (hora UTC)
-  workflow_dispatch:
-    inputs:
-      send_now:
-        description: "Enviar ara el resum de novetats"
-        type: boolean
-        default: true
+  workflow_dispatch:          # botó per executar-lo a mà (envia l'avís al moment)
 
 permissions:
   contents: write
@@ -29,7 +23,6 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SCHEDULE: ${{ github.event.schedule }}
-          SEND_NOW: ${{ inputs.send_now }}
         run: python3 imoova.py
       - name: Desa l'estat
         run: |
